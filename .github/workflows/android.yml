@@ -1,3 +1,4 @@
+
 name: Build Dual Touch Auto Clicker APK
 
 on:
@@ -6,19 +7,12 @@ on:
     branches:
       - main
       - master
-    paths:
-      - 'app/**'
-      - '.github/workflows/android.yml'
-      - 'build.gradle'
-      - 'settings.gradle'
-      - 'gradle.properties'
 
 permissions:
   contents: read
 
 jobs:
   build:
-    name: Build debug APK
     runs-on: ubuntu-latest
 
     steps:
@@ -34,18 +28,20 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
 
-      # Install only actual SDK packages. Do not request the obsolete "tools" package.
-      - name: Install Android SDK packages
+      - name: Install SDK packages
         run: |
-          yes | sdkmanager --licenses >/dev/null
-          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+          sdkmanager --licenses
+          sdkmanager \
+            "platform-tools" \
+            "platforms;android-35" \
+            "build-tools;35.0.0"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
-      - name: Build debug APK
+      - name: Build APK
         run: gradle --no-daemon assembleDebug
 
       - name: Upload APK
@@ -54,4 +50,4 @@ jobs:
           name: dual-touch-autoclicker-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
-          retention-days: 14
+          
