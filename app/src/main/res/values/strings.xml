@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Dual Touch Auto Clicker</string>
+    <string name="accessibility_service_name">Dual Touch gesture service</string>
+    <string name="accessibility_service_description">Sends two simultaneous touch contacts at the positions and timing you choose. The service only sends gestures when you press Start.</string>
+</resources>
